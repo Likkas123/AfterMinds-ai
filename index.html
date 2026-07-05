@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFTERMINDS | Cloud Studio</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --pink-bg: #fdf2f8;
+            --blue-bg: #eff6ff;
+            --accent-blue: #3b82f6;
+            --brand-gradient: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            --glass: rgba(255, 255, 255, 0.75);
+            --text-dark: #0f172a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, var(--pink-bg) 0%, #ffffff 50%, var(--blue-bg) 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* 2D Floating Background */
+        .bg-blobs { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4; animation: float 12s infinite ease-in-out; }
+        .blob-1 { width: 500px; height: 500px; background: #fbcfe8; top: -10%; left: -5%; }
+        .blob-2 { width: 450px; height: 450px; background: #bfdbfe; bottom: -5%; right: -5%; animation-delay: -6s; }
+        @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(40px, 50px) scale(1.1); } }
+
+        nav { width: 100%; max-width: 1200px; padding: 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.6rem; font-weight: 800; display: flex; align-items: center; gap: 10px; color: var(--text-dark); letter-spacing: -1px; }
+        .logo span { background: var(--brand-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        header { text-align: center; padding: 3rem 1rem; }
+        header h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1rem; line-height: 1.1; }
+        header h1 span { color: var(--accent-blue); }
+
+        .app-card {
+            width: 90%; max-width: 900px; background: var(--glass); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 40px; padding: 3rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.08); margin-bottom: 4rem;
+        }
+
+        .upload-zone {
+            border: 2px dashed #cbd5e1; border-radius: 30px; padding: 6rem 2rem; cursor: pointer; transition: 0.3s;
+            background: rgba(255, 255, 255, 0.3); display: flex; flex-direction: column; align-items: center;
+        }
+        .upload-zone:hover { border-color: var(--accent-blue); background: white; transform: translateY(-3px); }
+        .icon-circle { width: 70px; height: 70px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 15px rgba(0,0,0,0.05); margin-bottom: 1.5rem; color: var(--accent-blue); }
+
+        /* Comparison Slider */
+        .slider-container {
+            display: none; position: relative; width: 100%; height: 450px; border-radius: 25px; overflow: hidden;
+            border: 6px solid white; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+        .slider-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; }
+        .slider-after { z-index: 2; clip-path: inset(0 0 0 50%); background: white; background-image: conic-gradient(#e5e7eb 90deg, #fff 0 180deg, #e5e7eb 0 270deg, #fff 0); background-size: 20px 20px; }
+        .slider-input { position: absolute; -webkit-appearance: none; appearance: none; width: 100%; height: 100%; background: transparent; outline: none; z-index: 3; cursor: col-resize; margin: 0; }
+        .slider-input::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 450px; background: white; box-shadow: 0 0 15px rgba(0,0,0,0.3); }
+
+        #loader { display: none; flex-direction: column; align-items: center; padding: 3rem; }
+        .spinner { width: 50px; height: 50px; border: 5px solid #f1f5f9; border-top: 5px solid var(--accent-blue); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1rem; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .btn-download {
+            padding: 1.1rem 2.5rem; background: var(--brand-gradient); color: white; border-radius: 16px;
+            font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: 0.3s;
+            display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 15px 30px rgba(59, 130, 246, 0.3);
+        }
+        .btn-download:hover { transform: translateY(-2px); }
+
+        footer { margin-top: auto; padding: 3rem; color: #94a3b8; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav>
+        <div class="logo"><span>AFTERMINDS</span></div>
+        <div style="font-size: 0.7rem; font-weight: 800; color: #ec4899; letter-spacing: 2px;">CLOUD STUDIO</div>
+    </nav>
+
+    <header>
+        <h1>Professional <span>Instant Removal.</span></h1>
+        <p>Ultra-fast cloud processing by AFTERMINDS.</p>
+    </header>
+
+    <div class="app-card">
+        <div id="upload-view">
+            <label for="file-input" class="upload-zone">
+                <div class="icon-circle"><i data-lucide="cloud-upload"></i></div>
+                <h2 style="margin-bottom: 0.5rem;">Select an image</h2>
+                <p style="color: #64748b; font-weight: 500;">Click to browse or drop files here</p>
+                <input type="file" id="file-input" style="display: none;" accept="image/*">
+            </label>
+        </div>
+
+        <div id="loader">
+            <div class="spinner"></div>
+            <h3 style="color: var(--accent-blue);">AFTERMINDS Cloud is processing...</h3>
+            <p style="font-size: 0.8rem; color: #64748b; margin-top: 1rem;">Uploading to server & removing background...</p>
+        </div>
+
+        <div id="result-view" style="display: none;">
+            <div class="slider-container">
+                <img id="img-before" class="slider-img">
+                <img id="img-after" class="slider-img slider-after">
+                <input type="range" min="0" max="100" value="50" class="slider-input" id="slider-range">
+            </div>
+            <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 1.5rem; align-items: center;">
+                <button onclick="location.reload()" style="background: none; border: none; color: #94a3b8; font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 0.75rem;">NEW PROJECT</button>
+                <a id="download-btn" class="btn-download"><i data-lucide="download"></i> Download HD Result</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>SECURE CLOUD PROCESSING</footer>
+
+    <script>
+        const el = {
+            input: document.getElementById('file-input'),
+            upload: document.getElementById('upload-view'),
+            loader: document.getElementById('loader'),
+            result: document.getElementById('result-view'),
+            slider: document.getElementById('slider-range'),
+            after: document.getElementById('img-after'),
+            dl: document.getElementById('download-btn')
+        };
+
+        lucide.createIcons();
+
+        el.slider.oninput = (e) => el.after.style.clipPath = `inset(0 0 0 ${e.target.value}%)`;
+
+        el.input.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            el.upload.style.display = 'none';
+            el.loader.style.display = 'flex';
+            document.getElementById('img-before').src = URL.createObjectURL(file);
+
+            const formData = new FormData();
+            formData.append("image_file", file);
+
+            try {
+                // Fetching from your own hidden API route
+                const res = await fetch("/api/remove-bg", {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (!res.ok) throw new Error("Processing failed. Check API key.");
+
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                el.after.src = url;
+                el.dl.href = url;
+                el.dl.download = "afterminds_result.png";
+
+                el.loader.style.display = 'none';
+                el.result.style.display = 'block';
+            } catch (err) {
+                alert(err.message);
+                location.reload();
+            }
+        };
+    </script>
+</body>
+  </html>
